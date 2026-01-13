@@ -8,7 +8,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   int _selectedIndex = 0;
   void _onItemTapped(int index) {
     setState(() {
@@ -82,33 +81,28 @@ class _HomeScreenState extends State<HomeScreen> {
               child: const CircleAvatar(
                 radius: 50.0,
                 backgroundImage: NetworkImage(
-                    'https://pbs.twimg.com/media/G8xx5Hsa4AAcHtZ?format=jpg&name=medium'),
+                  'https://pbs.twimg.com/media/G8xx5Hsa4AAcHtZ?format=jpg&name=medium',
+                ),
               ),
             ),
           ],
         ),
       ),
-    bottomNavigationBar: BottomNavigationBar(
-      currentIndex: _selectedIndex,
-      onTap: _onItemTapped,
-      selectedItemColor: Colors.lightBlueAccent,
-      unselectedItemColor: Colors.grey,
-      backgroundColor: Colors.white,
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        selectedItemColor: Colors.lightBlueAccent,
+        unselectedItemColor: Colors.grey,
+        backgroundColor: Colors.white,
         items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          label: 'Home',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.person),
-          label: 'Profile',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          label: 'settings',
-        ),
-      ],
-    ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'settings',
+          ),
+        ],
+      ),
     );
   }
 }

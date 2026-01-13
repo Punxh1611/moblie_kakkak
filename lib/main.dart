@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'screens/profile_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:introduction_screen/introduction_screen.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'screens/home_screen.dart';
+import 'screens/intro_screen.dart';
 // import 'screens/profile_screen.dart';
 // import 'screens/home_screen.dart';
 
@@ -15,7 +20,7 @@ class MyApp extends StatelessWidget {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Demo',
-      home: ProfileScreen(),
+      home: IntroScreen(), // แก้เป็น IntroScreen() ตามชื่อ Class ใหม่
     );
   }
 }
