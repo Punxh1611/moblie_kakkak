@@ -8,19 +8,28 @@ import 'screens/intro_screen.dart';
 // import 'screens/profile_screen.dart';
 // import 'screens/home_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async { // 1. เติม async ตรงนี้
+  // 2. แก้เป็น WidgetsFlutterBinding (มี s)
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final prefs = await SharedPreferences.getInstance();
+  bool seen = prefs.getBool('seen') ?? false; // ถ้าเป็น null ให้เป็น false
+
+  // 3. ส่งค่า seen เข้าไปใน MyApp
+  runApp(MyApp(seen: seen));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool seen; // รับค่า seen มาใช้งาน
+  const MyApp({super.key, required this.seen});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp( // ลบ const ออกจากตรงนี้เพราะมีการเช็คเงื่อนไข
       debugShowCheckedModeBanner: false,
       title: 'Demo',
-      home: IntroScreen(), // แก้เป็น IntroScreen() ตามชื่อ Class ใหม่
+      // 4. เช็คเงื่อนไขเลือกหน้าแรก
+      home: seen ? const ProfileScreen() : const IntroScreen(), 
     );
   }
 }
